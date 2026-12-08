@@ -60,6 +60,13 @@ let rules = {
         fatal: true,
         rule: 'Templates must not recursively inherit layouts',
         details: oneLineTrim`Remove recursive layout inheritance such as <code>{{!&lt; default}}</code> from <code>default.hbs</code>. A template cannot inherit from itself, directly or through another layout, because it can cause rendering to recurse indefinitely.`
+    },
+    'GS140-NO-LARGE-TEMPLATE-SECTIONS': {
+        level: 'warning',
+        rule: 'Avoid very large sections in a single template',
+        details: oneLineTrim`Handlebars compiles each section of a template (the file's top level, and the inside of each block such as <code>{{#if}}</code> or <code>{{#has}}</code>) into one function.
+        A section with more than 250 helpers, blocks or partials produces a function that renders slowly and can use gigabytes of memory on newer Node.js versions.
+        Move large lookup tables into data, for example one helper call over a list, or split the template into partials.`
     }
 };
 
